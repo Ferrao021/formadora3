@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Lista</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="block" (click)="toggleProducts()">
+    {{ showProducts ? 'Ocultar Produtos' : 'Mostrar Produtos' }}
+  </ion-button>
+
+  <div *ngIf="showProducts">
+
+    <ion-card *ngFor="let product of products">
+
+      <img [src]="product.image">
+
+      <ion-card-header>
+        <ion-card-title>
+          {{ product.title }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <strong>Preço:</strong>
+        $ {{ product.price }}
+
+        <br><br>
+
+        <strong>Descrição:</strong>
+
+        <br>
+
+        {{ product.description }}
+
+        <br><br>
+
+        <strong>ID:</strong>
+        {{ product.id }}
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

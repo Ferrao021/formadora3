@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Produtos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card *ngIf="products.length">
+
+    <img [src]="products[index].image">
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ products[index].title }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <strong>Preço:</strong>
+      $ {{ products[index].price }}
+
+      <br><br>
+
+      <strong>Descrição:</strong>
+
+      <br>
+
+      {{ products[index].description }}
+
+      <br><br>
+
+      <strong>ID:</strong>
+      {{ products[index].id }}
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-grid>
+    <ion-row>
+
+      <ion-col>
+        <ion-button
+          expand="block"
+          (click)="prevProduct()"
+          [disabled]="index === 0">
+
+          Anterior
+
+        </ion-button>
+      </ion-col>
+
+      <ion-col>
+        <ion-button
+          expand="block"
+          (click)="nextProduct()"
+          [disabled]="index === products.length - 1">
+
+          Próximo
+
+        </ion-button>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+</ion-content>
